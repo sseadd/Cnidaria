@@ -7,8 +7,8 @@
 <title>Кишечнополостные — невидимые архитекторы моря</title>
 
 <!--
-  ФОТО подгружаются сами: главное изображение статьи Википедии по теме слайда
-  (data-wiki = "язык:Статья|Запасная;язык2:Статья2"). Офлайн — спокойная заглушка.
+  Все фотографии лежат локально в assets/ — без запросов к Википедии.
+  Авторы и лицензии перечислены на слайде «Источники».
   Управление: ← → ↑ ↓ Space PgUp/PgDn Home End · F — весь экран · свайп · клик по краям
   Яковлев Степан, 8 класс
 -->
@@ -128,7 +128,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .bars{display:grid;gap:13px;width:min(560px,100%)}
 .bar b{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .bar .track{height:20px;background:rgba(150,200,205,.08);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
-.bar .track i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.1s cubic-bezier(.2,.7,.2,1) .5s}
+.bar .track i{display:block;height:100%;width:0;min-width:2px;background:var(--teal);transition:width 1.1s cubic-bezier(.2,.7,.2,1) .5s}
 .bar.hot .track i{background:var(--coral)}
 .slide.is-present .bar .track i{width:var(--w)}
 .bar .note{font-size:11px;font-family:var(--mono);color:var(--dim)}
@@ -196,6 +196,16 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .endrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(14px,2.6cqh,28px)}
 .credits{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:rgba(157,180,194,.7);text-align:right}
 
+/* источники */
+.src-grid{display:grid;grid-template-columns:1fr 1fr .92fr;gap:clamp(18px,2.6cqw,34px);align-items:start}
+.src-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);
+  padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:11px}
+.src-list{list-style:none;display:grid;gap:10px}
+.src-list li{font-size:clamp(.7rem,.86cqw,.82rem);line-height:1.46;color:var(--dim);padding-left:14px;position:relative}
+.src-list li::before{content:"—";position:absolute;left:0;color:rgba(99,201,180,.6)}
+.src-list b{color:var(--ink);font-weight:600}
+.src-note{font-family:var(--mono);font-size:10px;line-height:1.55;color:rgba(157,180,194,.6);margin-top:14px}
+
 /* ---------- хром ---------- */
 .chrome{position:absolute;left:0;right:0;z-index:30;display:flex;align-items:center;
   padding:14px clamp(18px,3cqw,34px);user-select:none}
@@ -258,13 +268,13 @@ h2 em.c,.lead em.c{color:var(--coral)}
 
   <!-- 1 · ТИТУЛ -->
   <section class="slide" data-title="Титул">
-    <img class="bg-photo" alt="" data-wiki="ru:Ушастая аурелия|Медузы (подтип)">
+    <img class="bg-photo" alt="" src="assets/title-aurelia.jpg">
     <div class="wrap">
       <div class="s1-grid">
         <div>
           <p class="kicker a" style="--i:0">Тип Cnidaria · около 11 000 видов</p>
           <h1 class="a" style="--i:1">Кишечнополостные</h1>
-          <p class="lead a" style="--i:2"><em>Невидимые архитекторы моря</em>: как животные без мозга и скелета строят города, которые видно из космоса, — и зачем они человеку.</p>
+          <p class="lead a" style="--i:2"><em>Невидимые архитекторы моря</em>: как животные без мозга и сердца строят города, которые видно из космоса, — и зачем они человеку.</p>
           <p class="meta a" style="--i:3">презентация по биологии · 8 класс · <b>Яковлев Степан</b></p>
           <ul class="chips">
             <li>полипы и медузы</li><li>коралловые рифы</li><li>симбиоз</li><li>польза и опасность</li>
@@ -287,7 +297,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
         <div class="stat"><b class="count" data-to="11000">0</b><span>видов в типе Cnidaria</span></div>
         <div class="stat"><b class="count" data-to="6000" data-prefix="≈">0</b><span>из них — коралловые полипы</span></div>
         <div class="stat"><b>2</b><span>формы тела: полип и медуза</span></div>
-        <span class="src">фото фона: Wikimedia Commons</span>
+        <span class="src">фон: Luc Viatour · CC BY-SA 3.0</span>
       </div>
     </div>
   </section>
@@ -302,22 +312,22 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <div class="cols">
         <div class="card a" style="--i:1">
           <figure class="photo ph-flex">
-            <img alt="Актиния — пример полипа" loading="lazy" data-wiki="ru:Актинии|Морские анемоны">
-            <div class="fb">фото недоступно офлайн</div>
-            <figcaption>полип · актиния</figcaption>
+            <img alt="Красная актиния Actinia equina среди мидий" src="assets/polyp-actinia.jpg">
+            <div class="fb">фото не загрузилось</div>
+            <figcaption>полип · актиния Actinia equina</figcaption>
           </figure>
           <h3>Полип</h3>
           <ul>
             <li>ведёт прикреплённый образ жизни</li>
             <li>тело — мешок, рот окружён щупальцами</li>
-            <li>колония полипов строит известковый скелет</li>
+            <li>коралловые полипы строят известковый скелет</li>
           </ul>
         </div>
         <div class="card c-coral a" style="--i:2">
           <figure class="photo ph-flex">
-            <img alt="Медуза аурелия" loading="lazy" data-wiki="ru:Ушастая аурелия|Аурелии (род)">
-            <div class="fb">фото недоступно офлайн</div>
-            <figcaption>медуза · аурелия</figcaption>
+            <img alt="Медуза аурелия в толще воды" src="assets/medusa-aurelia.jpg">
+            <div class="fb">фото не загрузилось</div>
+            <figcaption>медуза · аурелия Aurelia aurita</figcaption>
           </figure>
           <h3>Медуза</h3>
           <ul>
@@ -327,7 +337,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
           </ul>
         </div>
       </div>
-      <div class="ribbon a" style="--i:3">один организм — две формы: поколения чередуются <b>полип ⇄ медуза</b> · фирменное оружие обоих — стрекательные клетки</div>
+      <div class="ribbon a" style="--i:3">две формы в жизненном цикле: поколения чередуются <b>полип ⇄ медуза</b> · фирменное оружие обоих — стрекательные клетки</div>
     </div>
   </section>
 
@@ -342,7 +352,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
         <div class="grow between">
           <div class="card a" style="--i:1">
             <ul>
-              <li>каждый коралл — колония из тысяч одинаковых полипов</li>
+              <li>коралл-колония — это тысячи одинаковых полипов</li>
               <li>полипы выделяют известковый скелет вокруг себя</li>
               <li>скелет растёт веками и не исчезает после гибели колонии</li>
               <li>так за тысячелетия возникают рифы, атоллы и барьеры</li>
@@ -352,13 +362,13 @@ h2 em.c,.lead em.c{color:var(--coral)}
             <div class="num" style="font-size:clamp(2.4rem,5.4cqw,4.6rem)"><span class="count" data-to="6000" data-prefix="≈">0</span>
               <small>видов коралловых полипов из 11 000 в типе</small>
             </div>
-            <p class="mono-note" style="margin-top:12px">риф прибавляет примерно 1–10 см в год — поэтому ему нужны тысячелетия</p>
+            <p class="mono-note" style="margin-top:12px">колония прибавляет 1–10 см в год — а рифу нужны тысячелетия</p>
           </div>
         </div>
         <figure class="photo a" style="--i:3">
-          <img alt="Колония коралловых полипов" loading="lazy" data-wiki="ru:Коралловые полипы|Акропоры">
-          <div class="fb">фото недоступно офлайн</div>
-          <figcaption>колония коралловых полипов · фото: Wikimedia Commons</figcaption>
+          <img alt="Колония кораллов Acropora tenuis" src="assets/coral-acropora.jpg">
+          <div class="fb">фото не загрузилось</div>
+          <figcaption>колония Acropora tenuis · Diego Delso / CC BY-SA 4.0</figcaption>
         </figure>
       </div>
     </div>
@@ -378,9 +388,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
             <div class="num" style="font-size:clamp(2rem,4.2cqw,3.4rem);color:var(--coral)"><span class="count" data-to="25" data-suffix="%">0</span><small>морских видов живут в рифах</small></div>
           </div>
           <div class="bars a" style="--i:2">
-            <div class="bar"><b>доля площади дна</b><div class="track"><i style="--w:1.2%"></i></div></div>
+            <div class="bar"><b>доля площади дна</b><div class="track"><i style="--w:0.1%"></i></div></div>
             <div class="bar hot"><b>доля морских видов</b><div class="track"><i style="--w:25%"></i></div></div>
-            <span class="note">масштаб честный — почувствуйте разницу</span>
+            <span class="note">0,1% — одна десятая процента: на полосе почти не видно, зато дом для четверти видов</span>
           </div>
           <div class="card a" style="--i:3">
             <ul>
@@ -391,9 +401,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
           </div>
         </div>
         <figure class="photo a" style="--i:3">
-          <img alt="Коралловый риф" loading="lazy" data-wiki="ru:Большой Барьерный риф|Коралловый риф">
-          <div class="fb">фото недоступно офлайн</div>
-          <figcaption>коралловый риф · фото: Wikimedia Commons</figcaption>
+          <img alt="Коралловый риф Флинн в Большом Барьерном рифе" src="assets/reef-flynn.jpg">
+          <div class="fb">фото не загрузилось</div>
+          <figcaption>риф Флинн, Большой Барьерный риф · Toby Hudson / CC BY-SA 3.0</figcaption>
         </figure>
       </div>
     </div>
@@ -421,9 +431,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
           </div>
         </div>
         <figure class="photo a" style="--i:3">
-          <img alt="Крупная медуза цианея" loading="lazy" data-wiki="ru:Цианеи|Ушастая аурелия">
-          <div class="fb">фото недоступно офлайн</div>
-          <figcaption>цианея — одна из крупнейших медуз · фото: Wikimedia Commons</figcaption>
+          <img alt="Медуза цианея, или львиная грива" src="assets/jelly-cyanea.jpg">
+          <div class="fb">фото не загрузилось</div>
+          <figcaption>цианея · Cyanea capillata · W.carter / CC0</figcaption>
         </figure>
       </div>
     </div>
@@ -439,9 +449,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <div class="cols">
         <div class="card a" style="--i:1">
           <figure class="photo ph-flex">
-            <img alt="Коралл с водорослями-симбионтами" loading="lazy" data-wiki="ru:Зооксантеллы|Коралловые полипы">
-            <div class="fb">фото недоступно офлайн</div>
-            <figcaption>коралл и водоросли-зооксантеллы</figcaption>
+            <img alt="Полипы коралла Galaxea fascicularis" src="assets/coral-galaxea.jpg">
+            <div class="fb">фото не загрузилось</div>
+            <figcaption>полипы Galaxea fascicularis · Diego Delso / CC BY-SA 4.0</figcaption>
           </figure>
           <h3>Водоросли-квартиранты</h3>
           <div class="num" style="font-size:clamp(2.2rem,4.6cqw,3.8rem)"><span class="count" data-to="90" data-suffix="%">0</span></div>
@@ -453,9 +463,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
         </div>
         <div class="card c-coral a" style="--i:2">
           <figure class="photo ph-flex">
-            <img alt="Рыба-клоун в актинии" loading="lazy" data-wiki="ru:Рыбы-клоуны|Амфиприоны">
-            <div class="fb">фото недоступно офлайн</div>
-            <figcaption>рыба-клоун в актинии</figcaption>
+            <img alt="Рыба-клоун Amphiprion ocellaris в щупальцах актинии" src="assets/clownfish.jpg">
+            <div class="fb">фото не загрузилось</div>
+            <figcaption>рыба-клоун в актинии · Nick Hobgood / CC BY-SA 3.0</figcaption>
           </figure>
           <h3>Актинии и соседи</h3>
           <ul>
@@ -478,14 +488,14 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <div class="split">
         <ul class="biglist a" style="--i:1">
           <li><span class="n">01</span><div><b>Гастрономия</b><p>съедобные медузы — деликатес кухни Восточной Азии</p></div></li>
-          <li><span class="n">02</span><div><b>Материалы</b><p>красный коралл — украшения, известняк — стройка</p></div></li>
+          <li><span class="n">02</span><div><b>Материалы</b><p>красный коралл — украшения, известняк — стройматериал</p></div></li>
           <li><span class="n">03</span><div><b>Медицина и наука</b><p>яды медуз дают вещества для медицины и исследований</p></div></li>
           <li><span class="n">04</span><div><b>Экологический контроль</b><p>рифовые полипы — индикатор чистоты воды</p></div></li>
         </ul>
         <figure class="photo a" style="--i:2">
-          <img alt="Красный коралл" loading="lazy" data-wiki="ru:Красный коралл">
-          <div class="fb">фото недоступно офлайн</div>
-          <figcaption>красный коралл — материал украшений</figcaption>
+          <img alt="Красный коралл Corallium rubrum на дне" src="assets/red-coral.jpg">
+          <div class="fb">фото не загрузилось</div>
+          <figcaption>красный коралл Corallium rubrum · Yoruno / CC BY-SA 3.0</figcaption>
         </figure>
       </div>
       <div class="tagline a" style="--i:3"><span class="lbl">факт</span>вещества из медуз используются в биохимии — например, светящиеся белки для подсветки клеток</div>
@@ -503,13 +513,13 @@ h2 em.c,.lead em.c{color:var(--coral)}
         <ul class="biglist warn a" style="--i:1">
           <li><span class="n">01</span><div><b>Ожоги</b><p>ожоги от медуз, полипов и кубомедуз болезненны, некоторые опасны для жизни</p></div></li>
           <li><span class="n">02</span><div><b>Вспышки численности</b><p>медузы забивают рыболовные сети и водозаборы электростанций</p></div></li>
-          <li><span class="n">03</span><div><b>Разрушение рифов</b><p>рифы разрушают якоря судов и добыча известняка</p></div></li>
+          <li><span class="n">03</span><div><b>Разрушение рифов</b><p>якоря судов, добыча известняка и траление разрушают рифы</p></div></li>
           <li><span class="n">04</span><div><b>Обрастание</b><p>гидроиды обрастают суда и гидросооружения</p></div></li>
         </ul>
         <figure class="photo a" style="--i:2">
-          <img alt="Кубомедуза" loading="lazy" data-wiki="ru:Кубомедузы">
-          <div class="fb">фото недоступно офлайн</div>
-          <figcaption>кубомедузы: ожоги опасны для жизни</figcaption>
+          <img alt="Кубомедуза Chironex fleckeri" src="assets/box-jelly.jpg">
+          <div class="fb">фото не загрузилось</div>
+          <figcaption>кубомедуза Chironex fleckeri · Guido Gautsch / CC BY-SA 2.0</figcaption>
         </figure>
       </div>
       <div class="tagline warn a" style="--i:3"><span class="lbl">правило</span>увидел медузу на пляже — не трогай руками: стрекательные клетки работают даже у выброшенной на берег</div>
@@ -526,25 +536,72 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <p class="lead a" style="--i:1;margin-bottom:clamp(12px,2.2cqh,24px)">Рифы строят крошечные животные, а разрушаются они быстрее, чем успевают восстановиться.</p>
       <div class="duo a" style="--i:2">
         <div class="cell healthy">
-          <img alt="Здоровый риф" loading="lazy" data-wiki="ru:Коралловый риф|Акропоры;en:Coral reef">
-          <div class="fb">фото недоступно офлайн</div>
+          <img alt="Здоровый коралловый риф с рыбами у острова Бейкер" src="assets/reef-healthy.jpg">
+          <div class="fb">фото не загрузилось</div>
           <b>Здоровый риф</b>
           <p>полипы с водорослями-симбионтами: цвет, рост, миллионы жильцов</p>
         </div>
         <div class="cell bleached">
-          <img alt="Обесцвеченный коралл" loading="lazy" data-wiki="en:Coral bleaching|ru:Обесцвечивание кораллов">
-          <div class="fb">фото недоступно офлайн</div>
+          <img alt="Обесцвеченный коралл на Большом Барьерном рифе" src="assets/coral-bleached.jpg">
+          <div class="fb">фото не загрузилось</div>
           <b>Обесцвеченный риф</b>
           <p>потепление воды → кораллы теряют симбиотические водоросли → белый скелет и голод</p>
         </div>
       </div>
-      <p class="mono-note a" style="--i:3;margin-top:14px">по сводкам NOAA и ICRI, массовое обесцвечивание 2023–2025 годов затронуло большинство рифов мира</p>
+      <p class="mono-note a" style="--i:3;margin-top:14px">четвёртое глобальное обесцвечивание (2023–2025) затронуло 84% площади рифов мира — NOAA Coral Reef Watch</p>
       <div class="spacer"></div>
       <div class="tagline a" style="--i:4"><span class="lbl">индикатор</span>состояние кишечнополостных показывает, насколько здоров океан</div>
     </div>
   </section>
 
-  <!-- 10 · ИТОГИ -->
+  <!-- 10 · ИСТОЧНИКИ -->
+  <section class="slide" data-title="Источники">
+    <div class="wrap" style="justify-content:center">
+      <div class="head a" style="--i:0">
+        <p class="kicker">Источники и авторы</p>
+        <h2>Фотографии, данные, <em>лицензии</em></h2>
+      </div>
+      <div class="src-grid a" style="--i:1">
+        <div>
+          <h3 class="src-h">Фотографии · 1–6</h3>
+          <ul class="src-list">
+            <li><b>Luc Viatour</b> — Aurelia aurita, фон титула · CC BY-SA 3.0</li>
+            <li><b>Hans Hillewaert</b> — Actinia equina · CC BY-SA 4.0</li>
+            <li><b>Alexander Vasenin</b> — Aurelia aurita · CC BY-SA 3.0</li>
+            <li><b>Diego Delso</b> — Acropora tenuis · CC BY-SA 4.0</li>
+            <li><b>Toby Hudson</b> — риф Флинн, Большой Барьерный риф · CC BY-SA 3.0</li>
+            <li><b>W.carter</b> — Cyanea capillata · CC0</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="src-h">Фотографии · 7–12</h3>
+          <ul class="src-list">
+            <li><b>Diego Delso</b> — Galaxea fascicularis · CC BY-SA 4.0</li>
+            <li><b>Nick Hobgood</b> — Amphiprion ocellaris · CC BY-SA 3.0</li>
+            <li><b>Yoruno</b> — Corallium rubrum · CC BY-SA 3.0</li>
+            <li><b>Guido Gautsch</b> — Chironex fleckeri · CC BY-SA 2.0</li>
+            <li><b>NOAA Fisheries</b> — риф у острова Бейкер · public domain</li>
+            <li><b>J. Roff / Acropora</b> — обесцвеченный коралл, остров Херон · CC BY-SA 3.0</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="src-h">Данные и тексты</h3>
+          <ul class="src-list">
+            <li><b>NOAA Coral Reef Watch</b> — тепловой стресс и обесцвечивание рифов</li>
+            <li><b>ICRI / GCRMN</b> — глобальный мониторинг коралловых рифов</li>
+            <li><b>WoRMS</b> — таксономия Cnidaria</li>
+            <li><b>NOAA Fisheries</b> — рифовые экосистемы</li>
+            <li><b>Википедия</b> (ru/en) — сверка терминов и дат</li>
+          </ul>
+          <p class="src-note">Все фото — Wikimedia Commons. Лицензии CC BY-SA 2.0/3.0/4.0, CC0 и public domain; кадрирование и сжатие — адаптации под теми же лицензиями.</p>
+        </div>
+      </div>
+      <div class="tagline a" style="--i:2"><span class="lbl">лицензии</span>фотографии можно переиспользовать с указанием автора и лицензии — поэтому авторы собраны здесь</div>
+      <p class="mono-note a" style="--i:3;margin-top:18px">Яковлев Степан · 8 класс · 2026</p>
+    </div>
+  </section>
+
+  <!-- 11 · ИТОГИ -->
   <section class="slide" data-title="Итоги">
     <div class="wrap" style="justify-content:center">
       <div class="head a" style="--i:0">
@@ -571,7 +628,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
     <button class="navbtn" id="prev" aria-label="Предыдущий слайд">←</button>
     <button class="navbtn" id="next" aria-label="Следующий слайд">→</button>
     <div id="dots"></div>
-    <span class="counter" id="counter">01 / 10</span>
+    <span class="counter" id="counter">01 / 11</span>
     <span class="hint">← → листать · клик по краям · F — весь экран</span>
   </footer>
 </div>
@@ -623,23 +680,12 @@ const pf=document.getElementById('particles');
 for(let i=0;i<16;i++){const s=document.createElement('span');const z=2+Math.random()*2.5;
   s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${16+Math.random()*16}s;animation-delay:-${Math.random()*30}s`;
   pf.appendChild(s);}
-/* фото: главное изображение статьи Википедии по теме слайда */
-async function fillPhoto(img){
-  img.addEventListener('error',()=>{const h=img.closest('.photo,.cell');h?h.classList.add('failed'):img.remove();},{once:true});
-  const specs=(img.dataset.wiki||'').split(';').filter(Boolean);
-  for(const spec of specs){
-    const i=spec.indexOf(':'); if(i<0)continue;
-    const lang=spec.slice(0,i), titles=spec.slice(i+1).split('|');
-    try{
-      const url=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=1400&titles=${titles.map(encodeURIComponent).join('|')}`;
-      const j=await(await fetch(url)).json();
-      const pages=Object.values(j.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
-      for(const p of pages){const src=p.thumbnail?.source;if(src){img.src=src;return;}}
-    }catch(e){}
-  }
-  const h=img.closest('.photo,.cell'); if(h)h.classList.add('failed'); else img.remove();
-}
-document.querySelectorAll('img[data-wiki]').forEach(fillPhoto);
+/* локальные фото: если файл не найден, показываем спокойную заглушку */
+document.querySelectorAll('.photo img,.cell img').forEach(img=>{
+  const fail=()=>{const h=img.closest('.photo,.cell');if(h)h.classList.add('failed');};
+  if(img.complete && img.naturalWidth===0)fail();
+  img.addEventListener('error',fail,{once:true});
+});
 const h=parseInt(location.hash.slice(1),10); go(isNaN(h)?0:h-1);
 </script>
 </body>
