@@ -29,27 +29,31 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+body{background:radial-gradient(120% 120% at 50% 50%,#07141f,#02080e 72%);color:var(--ink);font-family:var(--body);overflow:hidden}
 ::selection{background:var(--teal);color:#062019}
-#stage{position:fixed;inset:0;overflow:hidden}
+/* Фиксированная сцена 16:9: весь макет масштабируется как один слайд,
+   поэтому на 1366×768 и 1024×768 ничего не обрезается. */
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--stage-scale,1));transform-origin:center center;
+  container-type:size;container-name:stage;background:var(--bg)}
 
 /* ---------- фон ---------- */
 .ocean{position:absolute;inset:0;z-index:0;pointer-events:none}
 .shaft{position:absolute;top:-25%;height:150%;filter:blur(14px);opacity:.5;
   background:linear-gradient(to bottom, rgba(150,205,225,.07), transparent 65%);
   transform:skewX(-13deg);animation:sway 18s ease-in-out infinite alternate}
-.shaft.s1{left:14%;width:16vw}.shaft.s2{left:52%;width:22vw;animation-delay:-8s}
-@keyframes sway{from{transform:skewX(-13deg) translateX(-2vw)}to{transform:skewX(-11deg) translateX(2vw)}}
-#particles span{position:absolute;bottom:-2vh;border-radius:50%;background:rgba(190,222,218,.35);animation:rise linear infinite}
-@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-108vh) translateX(3vw);opacity:0}}
+.shaft.s1{left:14%;width:16cqw}.shaft.s2{left:52%;width:22cqw;animation-delay:-8s}
+@keyframes sway{from{transform:skewX(-13deg) translateX(-2cqw)}to{transform:skewX(-11deg) translateX(2cqw)}}
+#particles span{position:absolute;bottom:-2cqh;border-radius:50%;background:rgba(190,222,218,.35);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-108cqh) translateX(3cqw);opacity:0}}
 .vignette{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 35%, transparent 55%, rgba(2,8,14,.7))}
 .noise{position:absolute;inset:0;opacity:.04;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
 /* ---------- слайды ---------- */
 .deck{position:absolute;inset:0;z-index:1}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;
-  padding:74px clamp(24px,6vw,84px) 92px;opacity:0;pointer-events:none;
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+  padding:74px clamp(24px,6cqw,84px) 92px;opacity:0;pointer-events:none;
   transition:opacity .55s ease, transform .7s cubic-bezier(.22,.75,.25,1)}
 .slide::-webkit-scrollbar{display:none}
 .slide.is-past{transform:translateX(-4.5%) scale(.985)}
@@ -67,14 +71,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidd
 .kicker::before{content:"";width:0;height:1px;background:var(--teal);transition:width .5s cubic-bezier(.2,.7,.2,1) .3s}
 .slide.is-present .kicker::before{width:32px}
 .kicker.warn{color:var(--coral)}.kicker.warn::before{background:var(--coral)}
-h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1.05;text-wrap:balance}
-h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,3.1vw,2.4rem);line-height:1.12;
-  text-wrap:balance;max-width:26ch;margin-bottom:clamp(14px,2.4vh,28px)}
-.lead{font-size:clamp(.95rem,1.4vw,1.2rem);font-weight:500;color:var(--dim);max-width:56ch;line-height:1.55}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,5.4cqw,4.2rem);line-height:1.05;text-wrap:balance}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.4rem,3.1cqw,2.4rem);line-height:1.12;
+  text-wrap:balance;max-width:26ch;margin-bottom:clamp(14px,2.4cqh,28px)}
+.lead{font-size:clamp(.95rem,1.4cqw,1.2rem);font-weight:500;color:var(--dim);max-width:56ch;line-height:1.55}
 h2 em,.lead em{font-style:normal;color:var(--teal)}
 h2 em.c,.lead em.c{color:var(--coral)}
 .num{font-family:var(--disp);font-weight:800;line-height:.95;color:var(--teal)}
-.num small{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(.68rem,.95vw,.82rem);
+.num small{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(.68rem,.95cqw,.82rem);
   letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px;line-height:1.5}
 .mono-note{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);line-height:1.6}
 
@@ -90,19 +94,19 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .slide.is-present .chips li:nth-child(3){transition-delay:.77s}
 .slide.is-present .chips li:nth-child(4){transition-delay:.88s}
 .card{background:linear-gradient(180deg,rgba(13,34,50,.75),rgba(9,24,37,.6));
-  border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.2vh,24px);
+  border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.2cqh,24px);
   position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;
   transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .card:hover{transform:translateY(-4px);border-color:rgba(99,201,180,.4)}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);opacity:.55}
 .card.c-coral::before{background:var(--coral)}
 .card.c-coral:hover{border-color:rgba(217,127,102,.45)}
-.card h3{font-family:var(--disp);font-weight:600;font-size:clamp(.9rem,1.4vw,1.15rem);letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-family:var(--disp);font-weight:600;font-size:clamp(.9rem,1.4cqw,1.15rem);letter-spacing:.06em;text-transform:uppercase}
 .card ul{list-style:none;display:grid;gap:9px}
-.card li{font-size:clamp(.8rem,1.1vw,.96rem);color:var(--dim);line-height:1.45;padding-left:18px;position:relative}
+.card li{font-size:clamp(.8rem,1.1cqw,.96rem);color:var(--dim);line-height:1.45;padding-left:18px;position:relative}
 .card li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .card.c-coral li::before{background:var(--coral)}
-.ribbon{margin-top:16px;font-family:var(--mono);font-size:clamp(.7rem,.95vw,.86rem);letter-spacing:.05em;
+.ribbon{margin-top:16px;font-family:var(--mono);font-size:clamp(.7rem,.95cqw,.86rem);letter-spacing:.05em;
   color:#bfe0d6;border:1px solid rgba(99,201,180,.35);border-radius:10px;
   padding:12px 18px;background:var(--teal-soft);text-align:center;line-height:1.5}
 .photo{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:200px;
@@ -120,7 +124,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .photo.failed img,.cell.failed img{display:none}
 .photo.failed .fb,.cell.failed .fb{display:grid}
 .ph-flex{flex:1;min-height:130px;height:auto}
-.stat-row{display:flex;gap:clamp(22px,5vw,64px);flex-wrap:wrap;align-items:flex-end;margin:clamp(8px,1.6vh,20px) 0}
+.stat-row{display:flex;gap:clamp(22px,5cqw,64px);flex-wrap:wrap;align-items:flex-end;margin:clamp(8px,1.6cqh,20px) 0}
 .bars{display:grid;gap:13px;width:min(560px,100%)}
 .bar b{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .bar .track{height:20px;background:rgba(150,200,205,.08);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
@@ -129,23 +133,23 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .slide.is-present .bar .track i{width:var(--w)}
 .bar .note{font-size:11px;font-family:var(--mono);color:var(--dim)}
 .biglist{list-style:none;display:grid;border-top:1px solid var(--line)}
-.biglist li{display:grid;grid-template-columns:clamp(48px,5vw,76px) 1fr;gap:16px;align-items:baseline;
-  padding:clamp(10px,1.6vh,16px) 6px;border-bottom:1px solid var(--line);transition:transform .3s,background .3s}
+.biglist li{display:grid;grid-template-columns:clamp(48px,5cqw,76px) 1fr;gap:16px;align-items:baseline;
+  padding:clamp(10px,1.6cqh,16px) 6px;border-bottom:1px solid var(--line);transition:transform .3s,background .3s}
 .biglist li:hover{transform:translateX(8px);background:rgba(99,201,180,.05)}
-.biglist .n{font-family:var(--disp);font-weight:800;font-size:clamp(1rem,2vw,1.5rem);color:var(--teal);transition:transform .3s}
+.biglist .n{font-family:var(--disp);font-weight:800;font-size:clamp(1rem,2cqw,1.5rem);color:var(--teal);transition:transform .3s}
 .biglist li:hover .n{transform:translateX(4px)}
 .biglist.warn li:hover{background:rgba(217,127,102,.06)}
 .biglist.warn .n{color:var(--coral)}
-.biglist b{display:block;font-size:clamp(.9rem,1.25vw,1.08rem);margin-bottom:3px}
-.biglist p{color:var(--dim);font-size:clamp(.78rem,1.05vw,.93rem);line-height:1.45;max-width:70ch}
+.biglist b{display:block;font-size:clamp(.9rem,1.25cqw,1.08rem);margin-bottom:3px}
+.biglist p{color:var(--dim);font-size:clamp(.78rem,1.05cqw,.93rem);line-height:1.45;max-width:70ch}
 .tagline{display:flex;align-items:center;gap:16px;margin-top:16px;padding:13px 18px;
   border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;
-  font-size:clamp(.82rem,1.15vw,1rem);font-weight:500;line-height:1.45}
+  font-size:clamp(.82rem,1.15cqw,1rem);font-weight:500;line-height:1.45}
 .tagline.warn{border-color:var(--coral);background:var(--coral-soft)}
 .tagline .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);flex:none}
 .tagline.warn .lbl{color:var(--coral)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cell{border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;min-height:clamp(180px,32vh,320px)}
+.cell{border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;min-height:clamp(180px,32cqh,320px)}
 .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;
   transform:scale(1.01);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
 .slide.is-present .cell img{transform:scale(1.07)}
@@ -156,17 +160,17 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .cell>*{position:relative;z-index:2}
 .cell b{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .cell.bleached b{color:#dfe9ec}
-.cell p{color:var(--dim);font-size:clamp(.8rem,1.05vw,.95rem);line-height:1.5;margin-top:10px;max-width:42ch}
-.thanks{font-family:var(--disp);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.15}
+.cell p{color:var(--dim);font-size:clamp(.8rem,1.05cqw,.95rem);line-height:1.5;margin-top:10px;max-width:42ch}
+.thanks{font-family:var(--disp);font-weight:600;font-size:clamp(1.5rem,3.4cqw,2.5rem);line-height:1.15}
 
 /* ---------- раскладки ---------- */
-.head{margin-bottom:clamp(10px,2vh,24px)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.4vw,40px);flex:1;min-height:0;align-items:stretch}
+.head{margin-bottom:clamp(10px,2cqh,24px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.4cqw,40px);flex:1;min-height:0;align-items:stretch}
 .cols.asym{grid-template-columns:1fr .92fr}
 .grow{display:flex;flex-direction:column;gap:16px;min-height:0}
 .grow.between{justify-content:space-between}
 .spacer{flex:1}
-.split{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(18px,3vw,34px);flex:1;min-height:0;align-items:stretch}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(18px,3cqw,34px);flex:1;min-height:0;align-items:stretch}
 .split .photo{min-height:240px}
 
 /* титул */
@@ -174,27 +178,27 @@ h2 em.c,.lead em.c{color:var(--coral)}
   mask-image:radial-gradient(95% 95% at 62% 42%, #000 35%, transparent 100%);
   transform:scale(1.01);transition:transform 9s cubic-bezier(.2,.6,.3,1)}
 .slide.is-present .bg-photo{transform:scale(1.06)}
-.s1-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,48px);align-items:center;flex:1;min-height:0}
+.s1-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4cqw,48px);align-items:center;flex:1;min-height:0}
 .s1 .lead{margin:18px 0 12px}
 .s1 .meta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);margin:0 0 18px}
 .s1 .meta b{color:var(--ink);font-weight:600}
 .s1-art{display:grid;place-items:center;min-height:260px}
-.jelly{width:clamp(200px,24vw,330px);opacity:.85;animation:float 9s ease-in-out infinite}
+.jelly{width:clamp(200px,24cqw,330px);opacity:.85;animation:float 9s ease-in-out infinite}
 .jelly .bell-p{stroke:var(--teal);fill:rgba(99,201,180,.05)}
 .jelly .tent{stroke:var(--teal);opacity:.55;transform-origin:100px 120px;animation:tent 5.5s ease-in-out infinite alternate}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes tent{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg)}}
-.s1-stats{margin-top:clamp(16px,3vh,30px);padding-top:18px;border-top:1px solid var(--line);
-  display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;align-items:flex-end}
-.s1-stats .stat b{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.8vw,2.3rem);color:var(--teal);display:block;line-height:1}
+.s1-stats{margin-top:clamp(16px,3cqh,30px);padding-top:18px;border-top:1px solid var(--line);
+  display:flex;gap:clamp(24px,5cqw,64px);flex-wrap:wrap;align-items:flex-end}
+.s1-stats .stat b{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.8cqw,2.3rem);color:var(--teal);display:block;line-height:1}
 .s1-stats .stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-top:8px}
 .s1-stats .src{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(157,180,194,.6)}
-.endrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(14px,2.6vh,28px)}
+.endrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(14px,2.6cqh,28px)}
 .credits{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:rgba(157,180,194,.7);text-align:right}
 
 /* ---------- хром ---------- */
 .chrome{position:absolute;left:0;right:0;z-index:30;display:flex;align-items:center;
-  padding:14px clamp(18px,3vw,34px);user-select:none}
+  padding:14px clamp(18px,3cqw,34px);user-select:none}
 .chrome.top{top:0;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--dim)}
 .chrome.top b{color:var(--teal);font-weight:600}
 #progress{position:absolute;top:0;left:0;height:2px;width:0;z-index:40;background:var(--teal);transition:width .5s cubic-bezier(.2,.7,.2,1)}
@@ -209,7 +213,9 @@ h2 em.c,.lead em.c{color:var(--coral)}
 .counter{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--dim);min-width:74px;text-align:right}
 .hint{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(157,180,194,.6)}
 
-@media (max-width:900px){
+/* Внутри сцены ширина всегда 1600 — эти правила остаются запасными
+   на случай, если сцену когда-нибудь сделают уже. */
+@container stage (max-width:900px){
   .s1-grid,.cols,.cols.asym,.duo,.split{grid-template-columns:1fr}
   .slide{padding-top:64px;padding-bottom:96px}
   .hint{display:none}
@@ -217,6 +223,21 @@ h2 em.c,.lead em.c{color:var(--coral)}
 @media (max-width:1100px){.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 </style>
+
+<script>
+/* 1600×900 — базовая сцена. Масштабируем её целиком под окно и fullscreen. */
+(function () {
+  var root = document.documentElement;
+  function fitStage() {
+    var scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    root.style.setProperty('--stage-scale', scale);
+  }
+  fitStage();
+  window.addEventListener('resize', fitStage, { passive: true });
+  window.addEventListener('orientationchange', fitStage, { passive: true });
+  document.addEventListener('fullscreenchange', fitStage);
+})();
+</script>
 </head>
 <body>
 <div id="stage">
@@ -328,7 +349,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
             </ul>
           </div>
           <div class="a" style="--i:2">
-            <div class="num" style="font-size:clamp(2.4rem,5.4vw,4.6rem)"><span class="count" data-to="6000" data-prefix="≈">0</span>
+            <div class="num" style="font-size:clamp(2.4rem,5.4cqw,4.6rem)"><span class="count" data-to="6000" data-prefix="≈">0</span>
               <small>видов коралловых полипов из 11 000 в типе</small>
             </div>
             <p class="mono-note" style="margin-top:12px">риф прибавляет примерно 1–10 см в год — поэтому ему нужны тысячелетия</p>
@@ -353,8 +374,8 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <div class="cols asym">
         <div class="grow">
           <div class="stat-row a" style="--i:1">
-            <div class="num" style="font-size:clamp(2rem,4.2vw,3.4rem)">&lt;0,1%<small>площади дна океана занимают рифы</small></div>
-            <div class="num" style="font-size:clamp(2rem,4.2vw,3.4rem);color:var(--coral)"><span class="count" data-to="25" data-suffix="%">0</span><small>морских видов живут в рифах</small></div>
+            <div class="num" style="font-size:clamp(2rem,4.2cqw,3.4rem)">&lt;0,1%<small>площади дна океана занимают рифы</small></div>
+            <div class="num" style="font-size:clamp(2rem,4.2cqw,3.4rem);color:var(--coral)"><span class="count" data-to="25" data-suffix="%">0</span><small>морских видов живут в рифах</small></div>
           </div>
           <div class="bars a" style="--i:2">
             <div class="bar"><b>доля площади дна</b><div class="track"><i style="--w:1.2%"></i></div></div>
@@ -388,7 +409,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
       <div class="cols asym">
         <div class="grow" style="justify-content:center">
           <div class="a" style="--i:1">
-            <div class="num" style="font-size:clamp(3rem,6.6vw,5.6rem)">до 2 м</div>
+            <div class="num" style="font-size:clamp(3rem,6.6cqw,5.6rem)">до 2 м</div>
             <p class="mono-note" style="margin-top:10px">диаметр купола крупных медуз · а глубоководные сифонофоры вытягиваются на десятки метров</p>
           </div>
           <div class="card a" style="--i:2">
@@ -423,7 +444,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
             <figcaption>коралл и водоросли-зооксантеллы</figcaption>
           </figure>
           <h3>Водоросли-квартиранты</h3>
-          <div class="num" style="font-size:clamp(2.2rem,4.6vw,3.8rem)"><span class="count" data-to="90" data-suffix="%">0</span></div>
+          <div class="num" style="font-size:clamp(2.2rem,4.6cqw,3.8rem)"><span class="count" data-to="90" data-suffix="%">0</span></div>
           <ul>
             <li>одноклеточные водоросли живут в тканях кораллового полипа</li>
             <li>фотосинтезируют и отдают ему до 90% энергии</li>
@@ -502,7 +523,7 @@ h2 em.c,.lead em.c{color:var(--coral)}
         <p class="kicker warn">Экология</p>
         <h2><em class="c">Хрупкое</em> равновесие</h2>
       </div>
-      <p class="lead a" style="--i:1;margin-bottom:clamp(12px,2.2vh,24px)">Рифы строят крошечные животные, а разрушаются они быстрее, чем успевают восстановиться.</p>
+      <p class="lead a" style="--i:1;margin-bottom:clamp(12px,2.2cqh,24px)">Рифы строят крошечные животные, а разрушаются они быстрее, чем успевают восстановиться.</p>
       <div class="duo a" style="--i:2">
         <div class="cell healthy">
           <img alt="Здоровый риф" loading="lazy" data-wiki="ru:Коралловый риф|Акропоры;en:Coral reef">
